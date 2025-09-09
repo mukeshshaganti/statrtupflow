@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StartupFlow - Where Ideas Meet Teams & Funding</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#8B5CF6',
+                        accent: '#10B981',
+                        danger: '#EF4444'
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.3s ease-out',
+                        'pulse-slow': 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    
+    <!-- Navigation Header -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                            <i class="fas fa-rocket mr-2"></i>StartupFlow
+                        </h1>
+                    </div>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="flex items-center space-x-4">
+                        <!-- Role Switcher -->
+                        <div class="bg-gray-100 rounded-full p-1 flex">
+                            <button id="entrepreneurBtn" class="px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 bg-blue-500 text-white">
+                                <i class="fas fa-lightbulb mr-2"></i>Entrepreneur
+                            </button>
+                            <button id="investorBtn" class="px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 text-gray-600 hover:text-blue-500">
+                                <i class="fas fa-coins mr-2"></i>Investor
+                            </button>
+                        </div>
+                        
+                        <!-- AI Validator Button -->
+                        <button id="aiValidatorBtn" class="bg-gradient-to-r from-green-500 to-blue-500 text-white px-4 py-2 rounded-full text-sm font-medium hover:shadow-lg transition-all duration-300">
+                            <i class="fas fa-robot mr-2"></i>AI Validator
+                        </button>
+                        
+                        <!-- Start Tank Button -->
+                        <button id="startTankBtn" class="bg-gradient-to-r from-red-500 to-pink-500 text-white px-4 py-2 rounded-full text-sm font-medium hover:shadow-lg transition-all duration-300">
+                            <i class="fas fa-tv mr-2"></i>Start Tank
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobileMenuBtn" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <div class="flex flex-col space-y-2">
+                    <div class="bg-gray-100 rounded-lg p-1 flex">
+                        <button id="entrepreneurBtnMobile" class="flex-1 px-3 py-2 rounded-lg text-sm font-medium bg-blue-500 text-white">
+                            <i class="fas fa-lightbulb mr-2"></i>Entrepreneur
+                        </button>
+                        <button id="investorBtnMobile" class="flex-1 px-3 py-2 rounded-lg text-sm font-medium text-gray-600">
+                            <i class="fas fa-coins mr-2"></i>Investor
+                        </button>
+                    </div>
+                    <button id="aiValidatorBtnMobile" class="bg-gradient-to-r from-green-500 to-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        <i class="fas fa-robot mr-2"></i>AI Validator
+                    </button>
+                    <button id="startTankBtnMobile" class="bg-gradient-to-r from-red-500 to-pink-500 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        <i class="fas fa-tv mr-2"></i>Start Tank
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Hero Section -->
+        <div class="text-center mb-12 animate-fade-in">
+            <h2 class="text-4xl md:text-6xl font-bold text-gray-900 mb-4">
+                Where Ideas Meet
+                <span class="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                    Teams & Funding
+                </span>
+            </h2>
+            <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+                AI-powered platform connecting entrepreneurs and investors through idea validation, team formation, and live funding events.
+            </p>
+        </div>
+
+        <!-- Create Post Section -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 mb-8 animate-slide-up">
+            <div class="flex items-center mb-4">
+                <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white text-xl font-bold">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="ml-4">
+                    <h3 class="font-semibold text-gray-900" id="userRoleDisplay">Entrepreneur Mode</h3>
+                    <p class="text-sm text-gray-500">Share your ideas with the community</p>
+                </div>
+            </div>
+            
+            <textarea id="ideaInput" 
+                placeholder="What's your startup idea? Looking for co-founders? Ready to invest?" 
+                class="w-full p-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:outline-none resize-none h-32 text-lg"
+                maxlength="500"></textarea>
+            
+            <div class="flex flex-wrap gap-3 mt-4">
+                <button id="postBtn" class="flex-1 sm:flex-none bg-gradient-to-r from-blue-500 to-purple-500 text-white px-6 py-3 rounded-xl font-medium hover:shadow-lg transition-all duration-300 flex items-center justify-center">
+                    <i class="fas fa-paper-plane mr-2"></i>Share Idea
+                </button>
+                <button id="validateBtn" class="flex-1 sm:flex-none bg-gradient-to-r from-green-500 to-blue-500 text-white px-6 py-3 rounded-xl font-medium hover:shadow-lg transition-all duration-300 flex items-center justify-center">
+                    <i class="fas fa-robot mr-2"></i>AI Validate
+                </button>
+                <button id="teamUpBtn" class="flex-1 sm:flex-none bg-gradient-to-r from-orange-500 to-red-500 text-white px-6 py-3 rounded-xl font-medium hover:shadow-lg transition-all duration-300 flex items-center justify-center">
+                    <i class="fas fa-users mr-2"></i>Find Team
+                </button>
+            </div>
+            
+            <div class="mt-4 text-sm text-gray-500">
+                <span id="charCount">0</span>/500 characters
+            </div>
+        </div>
+
+        <!-- Stats Dashboard -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div class="bg-white rounded-2xl shadow-lg p-6 text-center card-hover">
+                <div class="text-3xl font-bold text-blue-600" id="ideasCount">0</div>
+                <div class="text-sm text-gray-600 mt-1">Ideas Shared</div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-lg p-6 text-center card-hover">
+                <div class="text-3xl font-bold text-green-600" id="validationsCount">0</div>
+                <div class="text-sm text-gray-600 mt-1">AI Validations</div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-lg p-6 text-center card-hover">
+                <div class="text-3xl font-bold text-purple-600" id="teamsCount">0</div>
+                <div class="text-sm text-gray-600 mt-1">Teams Formed</div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-lg p-6 text-center card-hover">
+                <div class="text-3xl font-bold text-red-600" id="fundingCount">$0</div>
+                <div class="text-sm text-gray-600 mt-1">Funded</div>
+            </div>
+        </div>
+
+        <!-- Feed Section -->
+        <div class="mb-8">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">
+                    <i class="fas fa-fire text-orange-500 mr-2"></i>Latest Ideas & Opportunities
+                </h3>
+                <div class="flex space-x-2">
+                    <button id="filterAll" class="px-4 py-2 bg-blue-500 text-white rounded-lg text-sm font-medium">All</button>
+                    <button id="filterIdeas" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-300">Ideas</button>
+                    <button id="filterFunding" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-300">Funding</button>
+                    <button id="filterTeams" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-300">Teams</button>
+                </div>
+            </div>
+            
+            <div id="feed" class="space-y-6">
+                <!-- Posts will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Validator Modal -->
+    <div id="aiModal" class="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden animate-slide-up">
+            <div class="bg-gradient-to-r from-green-500 to-blue-500 p-6 text-white">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-robot text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold">Vali AI - Startup Validator</h3>
+                            <p class="text-green-100">Advanced AI analysis for your startup ideas</p>
+                        </div>
+                    </div>
+                    <button id="closeModal" class="text-white hover:bg-white hover:bg-opacity-20 rounded-full p-2 transition-all duration-300">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="flex flex-col h-96">
+                <div id="chatMessages" class="flex-1 overflow-y-auto p-6 bg-gray-50">
+                    <div class="bg-white rounded-2xl p-4 shadow-sm animate-fade-in">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-gradient-to-r from-green-500 to-blue-500 rounded-full flex items-center justify-center text-white mr-3">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-800 mb-3">Hi! I'm Vali, your AI startup advisor. I'll validate your idea across 6 key dimensions:</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">📊 Market Size</span>
+                                    <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">🚀 Competition</span>
+                                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">💰 Business Model</span>
+                                    <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm">⚙️ Technical</span>
+                                    <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm">👥 Team</span>
+                                    <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm">💎 Investment</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="border-t p-4 bg-white">
+                    <div class="flex space-x-3">
+                        <textarea id="chatInput" 
+                            placeholder="Describe your startup idea..." 
+                            class="flex-1 p-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:outline-none resize-none"
+                            rows="2"></textarea>
+                        <button id="sendChatBtn" class="bg-gradient-to-r from-green-500 to-blue-500 text-white p-3 rounded-xl hover:shadow-lg transition-all duration-300 flex items-center justify-center">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Start Tank Modal -->
+    <div id="startTankModal" class="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden animate-slide-up">
+            <div class="bg-gradient-to-r from-red-500 to-pink-500 p-6 text-white">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-tv text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold">Start Tank - Live Funding Events</h3>
+                            <p class="text-red-100">Pitch your startup to live investors</p>
+                        </div>
+                    </div>
+                    <button id="closeStartTank" class="text-white hover:bg-white hover:bg-opacity-20 rounded-full p-2 transition-all duration-300">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="p-6">
+                <div class="text-center mb-8">
+                    <div class="w-32 h-32 bg-gradient-to-r from-red-100 to-pink-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-tv text-4xl text-red-500"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-gray-900 mb-2">Next Start Tank Episode</h4>
+                    <p class="text-gray-600 mb-4">Join our live funding event where entrepreneurs pitch to real investors</p>
+                    
+                    <div class="bg-gray-50 rounded-xl p-6 mb-6">
+                        <div class="text-3xl font-bold text-red-500 mb-2" id="countdown">Coming Soon</div>
+                        <p class="text-gray-600">Next episode date will be announced</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-blue-50 rounded-xl p-6">
+                            <h5 class="font-bold text-blue-900 mb-3">For Entrepreneurs</h5>
+                            <ul class="text-sm text-blue-800 space-y-2">
+                                <li><i class="fas fa-check mr-2"></i>Pitch to 5+ live investors</li>
+                                <li><i class="fas fa-check mr-2"></i>Get real-time feedback</li>
+                                <li><i class="fas fa-check mr-2"></i>Potential funding on the spot</li>
+                                <li><i class="fas fa-check mr-2"></i>Network with other founders</li>
+                            </ul>
+                        </div>
+                        <div class="bg-green-50 rounded-xl p-6">
+                            <h5 class="font-bold text-green-900 mb-3">For Investors</h5>
+                            <ul class="text-sm text-green-800 space-y-2">
+                                <li><i class="fas fa-check mr-2"></i>See pre-validated startups</li>
+                                <li><i class="fas fa-check mr-2"></i>Interactive Q&A sessions</li>
+                                <li><i class="fas fa-check mr-2"></i>Direct deal flow</li>
+                                <li><i class="fas fa-check mr-2"></i>Network with other VCs</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <button id="applyStartTank" class="bg-gradient-to-r from-red-500 to-pink-500 text-white px-8 py-3 rounded-xl font-bold text-lg hover:shadow-lg transition-all duration-300 mt-6">
+                        Apply for Next Episode
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-xl shadow-lg transform translate-x-full transition-all duration-300 z-50">
+        <div class="flex items-center">
+            <i class="fas fa-check-circle mr-2"></i>
+            <span id="notificationText">Success!</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
